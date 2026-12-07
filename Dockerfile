@@ -23,7 +23,8 @@ COPY etc/php.ini $PHP_INI_DIR/php.ini
 COPY --from=composer:2.8.12 /usr/bin/composer /usr/local/bin/composer
 
 RUN mkdir -p /config/caddy /data/caddy \
-    && chown -R 65534:65534 /config /data
+    && chown -R 65534:65534 /config /data \
+    && chown 65534:65534 /app
 
 USER 65534
 
