@@ -5,7 +5,7 @@ RUN mkdir /jwt \
     && openssl rsa -in /jwt/private.pem -pubout -out /jwt/public.pem
 
 
-FROM mangati/frankenphp:1.13-php8.5-alpine AS runtime
+FROM dunglas/frankenphp:1.13.6-php8.5-alpine@sha256:8a71903362459768627d4b2af9cfb9bb0dfe4fe822cc486e265930f00c111ca6 AS runtime
 
 ARG COMPOSER_AUTH
 ARG GIT_COMMIT=dev
@@ -20,6 +20,10 @@ COPY --chown=65534:65534 . /app
 COPY --from=cert --chown=65534:65534 /jwt /app/config/jwt
 COPY etc/Caddyfile /etc/frankenphp/Caddyfile
 COPY etc/php.ini $PHP_INI_DIR/php.ini
+COPY --from=composer:2.8.12 /usr/bin/composer /usr/local/bin/composer
+
+RUN mkdir -p /config/caddy /data/caddy \
+    && chown -R 65534:65534 /config /data
 
 USER 65534
 
