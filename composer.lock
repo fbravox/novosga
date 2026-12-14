@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dd88a26f4a6d1bf35f62b5e9099f068a",
+    "content-hash": "35349e90ef1d6c7b874be3eebf0c681a",
     "packages": [
         {
             "name": "defuse/php-encryption",
@@ -1884,16 +1884,16 @@
         },
         {
             "name": "novosga/attendance-bundle",
-            "version": "v2.3.1",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/novosga/attendance-bundle.git",
-                "reference": "50635dd3e681cb5413f20af22c336cfef31f6890"
+                "url": "https://github.com/fbravox/attendance-bundle.git",
+                "reference": "71660fa2dc8c01b5b7eb0aab52a9f6bd34052bee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/novosga/attendance-bundle/zipball/50635dd3e681cb5413f20af22c336cfef31f6890",
-                "reference": "50635dd3e681cb5413f20af22c336cfef31f6890",
+                "url": "https://api.github.com/repos/fbravox/attendance-bundle/zipball/71660fa2dc8c01b5b7eb0aab52a9f6bd34052bee",
+                "reference": "71660fa2dc8c01b5b7eb0aab52a9f6bd34052bee",
                 "shasum": ""
             },
             "require": {
@@ -1922,15 +1922,18 @@
                     "Novosga\\AttendanceBundle\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Novosga\\AttendanceBundle\\Tests\\": "tests/"
+                }
+            },
             "license": [
                 "MIT"
             ],
             "support": {
-                "issues": "https://github.com/novosga/attendance-bundle/issues",
-                "source": "https://github.com/novosga/attendance-bundle/tree/v2.3.1"
+                "source": "https://github.com/fbravox/attendance-bundle/tree/v2.3.2"
             },
-            "time": "2026-08-18T12:21:25+00:00"
+            "time": "2026-12-14T20:59:41+00:00"
         },
         {
             "name": "novosga/core",
