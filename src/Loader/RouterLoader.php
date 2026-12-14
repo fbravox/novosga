@@ -73,6 +73,19 @@ class RouterLoader extends Loader
         $resource = "@{$bundle->getName()}/Controller/";
 
         $routes = $this->import($resource, $type);
+        if ($bundle->getKeyName() === 'novosga.monitor') {
+            $routes->get('novosga_monitor_transferir')?->setDefault(
+                '_controller',
+                \App\Controller\MonitorAcoesController::class . '::transferir',
+            );
+            $routes->add('novosga_monitor_prioridade', new \Symfony\Component\Routing\Route(
+                '/prioridade/{id}',
+                ['_controller' => \App\Controller\MonitorAcoesController::class . '::prioridade'],
+                requirements: ['id' => '\d+'],
+                methods: ['POST'],
+            ));
+        }
+
         $routes->addPrefix("/{$bundle->getKeyName()}");
 
         return $routes;
