@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "59c11c77e225bc0cb83f94c657ddda88",
+    "content-hash": "dd88a26f4a6d1bf35f62b5e9099f068a",
     "packages": [
         {
             "name": "defuse/php-encryption",
@@ -1259,6 +1259,36 @@
             ],
             "time": "2026-11-22T16:52:20+00:00",
             "published-time": "2026-11-22T22:05:57+00:00"
+        },
+        {
+            "name": "fbravox/pretriage-bundle",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/fbravox/pretriage-bundle.git",
+                "reference": "dd75fbb0b2ac58dc74ecaa45bd28ac2fd297bdaf"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/fbravox/pretriage-bundle/zipball/dd75fbb0b2ac58dc74ecaa45bd28ac2fd297bdaf",
+                "reference": "dd75fbb0b2ac58dc74ecaa45bd28ac2fd297bdaf",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "novosga/core": "^2.3",
+                "symfony/framework-bundle": "^7.4"
+            },
+            "type": "symfony-module",
+            "autoload": {
+                "psr-4": {
+                    "Novosga\\PretriageBundle\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Pré-Triagem genérica para a linha 2.3"
         },
         {
             "name": "lcobucci/jwt",

@@ -1,0 +1,20 @@
+{% extends '@!NovosgaTriage/default/index.html.twig' %}
+
+{% set retorno = app.session.get('novosga.pretriage.retorno') %}
+{% set daPretriagem = retorno and app.user and app.user.lotacao and retorno.usuario == app.user.id and retorno.unidade == app.user.lotacao.unidade.id %}
+
+{% block body %}
+    {{ parent() }}
+    {% if daPretriagem %}
+        <div class="container my-3">
+            <a id="retorno-pretriagem" href="{{ path('novosga_pretriage_index') }}" hidden class="btn btn-outline-primary">Voltar à Pré-Triagem</a>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% if daPretriagem %}
+        <script src="{{ asset('js/retorno-pretriagem.js') }}" defer></script>
+    {% endif %}
+{% endblock %}

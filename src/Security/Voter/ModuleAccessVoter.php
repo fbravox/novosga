@@ -42,7 +42,7 @@ final class ModuleAccessVoter extends Voter
             return false;
         }
 
-        $roleName = UserProvider::roleName($subject->key);
+        $roleName = UserProvider::roleName($subject->key === 'novosga.pretriage' ? 'novosga.triage' : $subject->key);
 
         return $user->isAdmin() || in_array($roleName, $user->getRoles());
     }
