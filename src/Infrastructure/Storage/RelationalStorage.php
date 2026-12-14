@@ -282,6 +282,8 @@ abstract class RelationalStorage extends DoctrineStorage
                 'unidade' => $unidadeId,
             ]);
 
+            (new ProcessoAtendimentoStorage($conn))->arquivar($data, $unidadeId);
+
             // limpa atendimentos codificados
             $sql = "
                 DELETE FROM {$atendimentoCodifTable}

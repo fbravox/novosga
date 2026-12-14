@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'atendimento_processo')]
+#[ORM\UniqueConstraint(name: 'UNIQ_ATENDIMENTO_PROCESSO', columns: ['atendimento_id', 'numero_processo'])]
+class AtendimentoProcesso
+{
+    #[ORM\Id]
+    #[ORM\Column]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(targetEntity: Atendimento::class)]
+    #[ORM\JoinColumn(name: 'atendimento_id', nullable: false, onDelete: 'CASCADE')]
+    private Atendimento $atendimento;
+
+    #[ORM\Column(name: 'numero_processo', length: 100)]
+    private string $numeroProcesso;
+
+    public function __construct(Atendimento $atendimento, string $numeroProcesso)
+    {
+        $this->atendimento = $atendimento;
+        $this->numeroProcesso = $numeroProcesso;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getAtendimento(): Atendimento
+    {
+        return $this->atendimento;
+    }
+
+    public function getNumeroProcesso(): string
+    {
+        return $this->numeroProcesso;
+    }
+}
