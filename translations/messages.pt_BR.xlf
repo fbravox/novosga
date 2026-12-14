@@ -862,6 +862,14 @@
                 <source>label.notes</source>
                 <target>Observação</target>
             </trans-unit>
-        </body>
+          <trans-unit id="error.invalid_customer_document">
+        <source>error.invalid_customer_document</source>
+        <target>Documento inválido. Verifique o CPF ou CNPJ.</target>
+      </trans-unit>
+      <trans-unit id="error.ambiguous_customer_document">
+        <source>error.ambiguous_customer_document</source>
+        <target>Mais de um cadastro corresponde a este documento. Selecione o cliente pelo cadastro.</target>
+      </trans-unit>
+    </body>
     </file>
 </xliff>

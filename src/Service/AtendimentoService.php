@@ -17,6 +17,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
 use App\Entity\Atendimento;
+use App\Util\DocumentoNormalizer;
 use App\Entity\AtendimentoCodificado;
 use App\Entity\Lotacao;
 use App\Entity\PainelSenha;
@@ -993,6 +994,10 @@ class AtendimentoService implements AtendimentoServiceInterface
             return null;
         }
 
+        if (!DocumentoNormalizer::isValid($cliente->getDocumento())) {
+            throw new Exception($this->translator->trans('error.invalid_customer_document'));
+        }
+
         // verificando se o cliente ja existe
         $clienteExistente = null;
 
@@ -1005,7 +1010,11 @@ class AtendimentoService implements AtendimentoServiceInterface
         }
 
         if (!$clienteExistente && $cliente->getDocumento()) {
-            $clienteExistente = $this->clienteRepository->findOneBy(['documento' => $cliente->getDocumento()]);
+            $clientes = $this->clienteRepository->findByDocumento($cliente->getDocumento());
+            if (count($clientes) > 1) {
+                throw new Exception($this->translator->trans('error.ambiguous_customer_document'));
+            }
+            $clienteExistente = $clientes[0] ?? null;
         }
 
         if ($clienteExistente) {

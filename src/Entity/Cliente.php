@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\ClienteRepository;
+use App\Util\DocumentoNormalizer;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -97,7 +98,7 @@ class Cliente implements ClienteInterface
 
     public function setDocumento(?string $documento): static
     {
-        $this->documento = $documento;
+        $this->documento = $documento === null ? null : DocumentoNormalizer::normalize($documento);
 
         return $this;
     }

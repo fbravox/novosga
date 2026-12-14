@@ -16,6 +16,7 @@ namespace App\Repository;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use App\Entity\Cliente;
+use App\Util\DocumentoNormalizer;
 use Novosga\Entity\ClienteInterface;
 use Novosga\Repository\ClienteRepositoryInterface;
 
@@ -88,11 +89,43 @@ class ClienteRepository extends ServiceEntityRepository implements ClienteReposi
     /** @return ClienteInterface[] */
     public function findByDocumento(string $documento): array
     {
-        return $this
-            ->createQueryBuilder('e')
-            ->where('e.documento LIKE :documento')
-            ->setParameter('documento', $documento)
-            ->getQuery()
-            ->getResult();
+        $prefixSearch = str_ends_with($documento, '%');
+        $documento = DocumentoNormalizer::normalize($documento);
+        if ($documento === '') {
+            return [];
+        }
+        $documento = $prefixSearch ? "{$documento}%" : $documento;
+
+        $connection = $this->getEntityManager()->getConnection();
+        $normalizedColumn =
+            "REPLACE(REPLACE(REPLACE(REPLACE(documento, '.', ''), '-', ''), ' ', ''), '/', '')";
+
+        $ids = $connection->fetchFirstColumn(
+            <<<SQL
+                SELECT id
+                FROM clientes
+                WHERE UPPER({$normalizedColumn}) LIKE :documento
+                ORDER BY
+                    CASE WHEN UPPER(documento) LIKE :documento THEN 0 ELSE 1 END,
+                    id DESC
+                LIMIT 20
+                SQL,
+            ['documento' => $documento],
+        );
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $clientes = $this->findBy(['id' => $ids]);
+        $clientesById = [];
+        foreach ($clientes as $cliente) {
+            $clientesById[$cliente->getId()] = $cliente;
+        }
+
+        return array_values(array_filter(array_map(
+            static fn (int|string $id): ?ClienteInterface => $clientesById[(int) $id] ?? null,
+            $ids,
+        )));
     }
 }
