@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "35349e90ef1d6c7b874be3eebf0c681a",
+    "content-hash": "25893bf6194c72ff9f1c819301590786",
     "packages": [
         {
             "name": "defuse/php-encryption",
@@ -2141,16 +2141,16 @@
         },
         {
             "name": "novosga/reports-bundle",
-            "version": "v2.3.0",
+            "version": "v2.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/novosga/reports-bundle.git",
-                "reference": "04cb6de1c8480e01656a8a7ecd95c88b8cd5d034"
+                "url": "https://github.com/fbravox/reports-bundle.git",
+                "reference": "e1408d4aae66ef30c758aafdb246079d129c2ec9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/novosga/reports-bundle/zipball/04cb6de1c8480e01656a8a7ecd95c88b8cd5d034",
-                "reference": "04cb6de1c8480e01656a8a7ecd95c88b8cd5d034",
+                "url": "https://api.github.com/repos/fbravox/reports-bundle/zipball/e1408d4aae66ef30c758aafdb246079d129c2ec9",
+                "reference": "e1408d4aae66ef30c758aafdb246079d129c2ec9",
                 "shasum": ""
             },
             "require": {
@@ -2181,15 +2181,18 @@
                     "Novosga\\ReportsBundle\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Novosga\\ReportsBundle\\Tests\\": "tests/"
+                }
+            },
             "license": [
                 "MIT"
             ],
             "support": {
-                "issues": "https://github.com/novosga/reports-bundle/issues",
-                "source": "https://github.com/novosga/reports-bundle/tree/v2.3.0"
+                "source": "https://github.com/fbravox/reports-bundle/tree/v2.3.1"
             },
-            "time": "2026-08-18T12:25:56+00:00"
+            "time": "2026-12-14T21:21:15+00:00"
         },
         {
             "name": "novosga/scheduling-bundle",
