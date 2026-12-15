@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "25893bf6194c72ff9f1c819301590786",
+    "content-hash": "fb46fa5cf522e45c4b98ec172127f1ea",
     "packages": [
         {
             "name": "defuse/php-encryption",
@@ -2141,16 +2141,16 @@
         },
         {
             "name": "novosga/reports-bundle",
-            "version": "v2.3.1",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/fbravox/reports-bundle.git",
-                "reference": "e1408d4aae66ef30c758aafdb246079d129c2ec9"
+                "reference": "e75a810a073c155d0e47db3aad23f61bb2eefe02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fbravox/reports-bundle/zipball/e1408d4aae66ef30c758aafdb246079d129c2ec9",
-                "reference": "e1408d4aae66ef30c758aafdb246079d129c2ec9",
+                "url": "https://api.github.com/repos/fbravox/reports-bundle/zipball/e75a810a073c155d0e47db3aad23f61bb2eefe02",
+                "reference": "e75a810a073c155d0e47db3aad23f61bb2eefe02",
                 "shasum": ""
             },
             "require": {
@@ -2190,9 +2190,9 @@
                 "MIT"
             ],
             "support": {
-                "source": "https://github.com/fbravox/reports-bundle/tree/v2.3.1"
+                "source": "https://github.com/fbravox/reports-bundle/tree/v2.3.2"
             },
-            "time": "2026-12-14T21:21:15+00:00"
+            "time": "2026-12-14T20:53:29-03:00"
         },
         {
             "name": "novosga/scheduling-bundle",
